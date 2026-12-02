@@ -1,0 +1,27 @@
+RobRun-HK fake cheat -> loader -> RAT/backdoor  (static analysis, 2026-12-02)
+
+HASHES
+  loader  RobRun-HK.exe  sha256 158c1bea59e4825001f1f272d6b7451d6b03127218ed9558d815c7e0cd6b11e3
+  payload child.exe      sha256 ea7292389eb563d9aadb38758e156a00136d67954b0e7cc5343ac4ed4dc71da3
+
+NETWORK
+  primary C2   moooooooooooops.cv : 408/tcp   (WebSocket upgrade, then text protocol)
+  fallback     64 domains {lav|ini}x6 + .duckdns.org : 406/tcp  (e.g. lavlavlavlavlavlav.duckdns.org, iniiniiniiniiniini.duckdns.org)
+  task fetch   "GET /task/%s HTTP/1.1"
+  build id     8706418256   version 1.0.0
+
+HOST
+  file         C:\ProgramData\Windows\Microsoft\dwm.exe
+  defender     ExclusionPath C:\ProgramData\Windows\Microsoft, C:\ProgramData\Microsoft\Windows
+  mutex        Global\RuntimeBrokerAds
+  registry     Software\Microsoft\EventSystem  value "System"
+               Software\WinRAR\Libs
+  sched tasks  \Microsoft\Windows\SoftwareProtectionPlatform\SvcRestartTaskWindowsLogins
+               \Microsoft\Windows\RegisterDeviceAccountChange\ProgramDataUpdate
+               \Microsoft\Windows\EDP\ScheduledDef
+               \Microsoft\Location\MicrosoftUpdaterMachineCore
+               (descriptions: "Updates compatibility database", "Handles restoring settings from the cloud")
+  fake version info: RuntimeBroker.exe / "Microsoft Windows" / 8.4.26120.869
+
+C2 COMMANDS (plaintext protocol, ';'-separated)
+  ready; version; ping/pong; getinfo -> info; createtask/task/task_id/type/param; task_done; closetask; update; checkserver;
